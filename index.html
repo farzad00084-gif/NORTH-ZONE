@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NORTH ZONE — Visa & Travel Services, Kabul</title>
+
+  <!-- Google Fonts: Fraunces (headlines), Space Mono (document-style labels), Inter (body text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Our own stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER / NAVIGATION
+       Fixed top bar with the NORTH ZONE mark (an SVG compass stamp),
+       the main menu, and a call-to-action button.
+  ============================================================ -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+
+      <!-- Logo mark: a small circular "stamp" made in SVG, plus the wordmark -->
+      <a href="#top" class="brand">
+        <svg class="brand-stamp" viewBox="0 0 60 60" aria-hidden="true">
+          <circle cx="30" cy="30" r="27" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="30" cy="30" r="21" fill="none" stroke="currentColor" stroke-width="1"/>
+          <path d="M30 12 L33 27 L48 30 L33 33 L30 48 L27 33 L12 30 L27 27 Z" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">NORTH<span class="brand-name-accent">ZONE</span></span>
+      </a>
+
+      <!-- Main navigation links -->
+      <nav class="main-nav">
+        <a href="#destinations">Destinations</a>
+        <a href="#process">Process</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <!-- Call-to-action button, always visible in the header -->
+      <a href="#contact" class="btn btn-primary header-cta">Start your visa</a>
+    </div>
+  </header>
+  <!-- END HEADER -->
+
+
+  <!-- ============================================================
+       HERO SECTION
+       Left: eyebrow label, headline, subtext, two buttons.
+       Right: SVG "route map" — Kabul at the centre with lines
+       radiating out to every region NORTH ZONE handles visas for.
+       This is the signature visual of the whole page.
+  ============================================================ -->
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+
+      <div class="hero-text">
+        <p class="eyebrow">KABUL &nbsp;→&nbsp; THE WORLD</p>
+        <h1>Your route to Iran, Central&nbsp;Asia, the Gulf and Europe starts at our desk in Kabul.</h1>
+        <p class="hero-sub">
+          NORTH ZONE prepares and files visa applications for Afghan travellers —
+          students, traders, pilgrims and families — heading to Iran, the Central
+          Asian republics, the Arab Gulf states, Germany and Italy. We know each
+          embassy's paperwork by heart, so you don't have to.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Book a consultation</a>
+          <a href="#destinations" class="btn btn-ghost">See destinations</a>
+        </div>
+      </div>
+
+      <!-- Route diagram: Kabul in the centre, six destination nodes around it -->
+      <div class="hero-map">
+        <svg viewBox="0 0 520 460" role="img" aria-labelledby="routeTitle">
+          <title id="routeTitle">Route map from Kabul to Tehran, Dushanbe, Tashkent, Dubai, Berlin and Rome</title>
+
+          <!-- connecting lines, drawn first so nodes sit on top -->
+          <g class="route-lines" stroke="currentColor" stroke-width="1" fill="none">
+            <path d="M260 230 L120 120"/>
+            <path d="M260 230 L260 60"/>
+            <path d="M260 230 L400 110"/>
+            <path d="M260 230 L440 230"/>
+            <path d="M260 230 L110 340"/>
+            <path d="M260 230 L360 400"/>
+          </g>
+
+          <!-- Kabul: the origin point, drawn larger than the rest -->
+          <g class="node node-origin">
+            <circle cx="260" cy="230" r="9"/>
+            <text x="260" y="255" text-anchor="middle">KABUL</text>
+          </g>
+
+          <!-- Destination nodes: each a dot + city label + processing time -->
+          <g class="node">
+            <circle cx="120" cy="120" r="5"/>
+            <text x="120" y="105" text-anchor="middle">Tehran</text>
+            <text x="120" y="138" text-anchor="middle" class="node-meta">Iran · 5–7 days</text>
+          </g>
+
+          <g class="node">
+            <circle cx="260" cy="60" r="5"/>
+            <text x="260" y="45" text-anchor="middle">Dushanbe</text>
+            <text x="260" y="78" text-anchor="middle" class="node-meta">Tajikistan · 4 days</text>
+          </g>
+
+          <g class="node">
+            <circle cx="400" cy="110" r="5"/>
+            <text x="400" y="95" text-anchor="middle">Tashkent</text>
+            <text x="400" y="128" text-anchor="middle" class="node-meta">Uzbekistan · 6 days</text>
+          </g>
+
+          <g class="node">
+            <circle cx="440" cy="230" r="5"/>
+            <text x="440" y="215" text-anchor="middle">Dubai</text>
+            <text x="440" y="248" text-anchor="middle" class="node-meta">UAE · 3 days</text>
+          </g>
+
+          <g class="node">
+            <circle cx="110" cy="340" r="5"/>
+            <text x="110" y="325" text-anchor="middle">Berlin</text>
+            <text x="110" y="358" text-anchor="middle" class="node-meta">Germany · 15 days</text>
+          </g>
+
+          <g class="node">
+            <circle cx="360" cy="400" r="5"/>
+            <text x="360" y="385" text-anchor="middle">Rome</text>
+            <text x="360" y="418" text-anchor="middle" class="node-meta">Italy · 12 days</text>
+          </g>
+        </svg>
+      </div>
+
+    </div>
+  </section>
+  <!-- END HERO -->
+
+
+  <!-- ============================================================
+       STATS STRIP
+       Three figures styled like fields on a passport data page
+       (LABEL on top, value below), reinforcing the document theme.
+  ============================================================ -->
+  <section class="stats">
+    <div class="wrap stats-inner">
+      <div class="stat">
+        <span class="stat-label">Years in operation</span>
+        <span class="stat-value">9</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Visa files prepared</span>
+        <span class="stat-value">6,400+</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Destination countries</span>
+        <span class="stat-value">11</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Languages spoken</span>
+        <span class="stat-value">Dari · Pashto · Farsi · English</span>
+      </div>
+    </div>
+  </section>
+  <!-- END STATS STRIP -->
+
+
+  <!-- ============================================================
+       DESTINATIONS / SERVICES
+       Each card is styled like an entry on a visa stamp: a country
+       (or region) name, the visa type we handle, and typical
+       processing time. Grouped by region for scanning ease.
+  ============================================================ -->
+  <section class="destinations" id="destinations">
+    <div class="wrap">
+      <p class="eyebrow">WHERE WE FILE</p>
+      <h2>Visa services, region by region</h2>
+      <p class="section-sub">Every destination below is handled in-house, from the first document checklist to embassy submission and collection.</p>
+
+      <div class="card-grid">
+
+        <!-- Card: Iran -->
+        <article class="dest-card">
+          <div class="dest-card-top">
+            <span class="dest-region">Neighbouring</span>
+            <span class="dest-time">5–7 days</span>
+          </div>
+          <h3>Iran</h3>
+          <p>Tourist, transit and business visas, plus support for Mashhad and Qom pilgrimage travel.</p>
+        </article>
+
+        <!-- Card: Central Asia -->
+        <article class="dest-card">
+          <div class="dest-card-top">
+            <span class="dest-region">Central Asia</span>
+            <span class="dest-time">4–8 days</span>
+          </div>
+          <h3>Tajikistan, Uzbekistan, Turkmenistan, Kyrgyzstan, Kazakhstan</h3>
+          <p>Trade, study and family-visit visas for the five republics, including transit letters where required.</p>
+        </article>
+
+        <!-- Card: Gulf / Arab states -->
+        <article class="dest-card">
+          <div class="dest-card-top">
+            <span class="dest-region">Gulf &amp; Arab States</span>
+            <span class="dest-time">3–10 days</span>
+          </div>
+          <h3>UAE, Saudi Arabia, Qatar</h3>
+          <p>Work, visit and Umrah/Hajj-support visas, with guidance on sponsor letters and medical checks.</p>
+        </article>
+
+        <!-- Card: Germany -->
+        <article class="dest-card">
+          <div class="dest-card-top">
+            <span class="dest-region">Europe · Schengen</span>
+            <span class="dest-time">10–15 days</span>
+          </div>
+          <h3>Germany</h3>
+          <p>Study, family-reunion and business Schengen visas filed through the German visa application centre.</p>
+        </article>
+
+        <!-- Card: Italy -->
+        <article class="dest-card">
+          <div class="dest-card-top">
+            <span class="dest-region">Europe · Schengen</span>
+            <span class="dest-time">10–12 days</span>
+          </div>
+          <h3>Italy</h3>
+          <p>Tourist, study and work-permit-linked Schengen visas, with appointment booking assistance.</p>
+        </article>
+
+        <!-- Card: extra travel services, kept secondary to visas -->
+        <article class="dest-card dest-card-muted">
+          <div class="dest-card-top">
+            <span class="dest-region">Also available</span>
+          </div>
+          <h3>Flights, hotels &amp; travel insurance</h3>
+          <p>Once your visa is approved, we can also arrange your flight booking, hotel reservation and travel insurance.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+  <!-- END DESTINATIONS -->
+
+
+  <!-- ============================================================
+       PROCESS
+       Four sequential steps, numbered like checkpoint stamps —
+       numbering is appropriate here because this really is an
+       ordered process the client moves through.
+  ============================================================ -->
+  <section class="process" id="process">
+    <div class="wrap">
+      <p class="eyebrow">HOW IT WORKS</p>
+      <h2>Four checkpoints to your visa</h2>
+
+      <ol class="process-list">
+        <li class="process-step">
+          <span class="process-num">01</span>
+          <h3>Consultation</h3>
+          <p>We review your destination, purpose of travel and existing documents to confirm which visa fits your situation.</p>
+        </li>
+        <li class="process-step">
+          <span class="process-num">02</span>
+          <h3>Document preparation</h3>
+          <p>We build your file: forms, translations, bank statements, invitation letters — checked twice against embassy requirements.</p>
+        </li>
+        <li class="process-step">
+          <span class="process-num">03</span>
+          <h3>Embassy submission</h3>
+          <p>We book your appointment and submit the file in person, so nothing is lost or delayed in transit.</p>
+        </li>
+        <li class="process-step">
+          <span class="process-num">04</span>
+          <h3>Visa ready</h3>
+          <p>We track the decision and call you the moment your passport is ready for collection from our Kabul office.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <!-- END PROCESS -->
+
+
+  <!-- ============================================================
+       WHY CHOOSE US
+       Four short feature blocks explaining what sets the agency
+       apart, without repeating what the process section covered.
+  ============================================================ -->
+  <section class="why" id="why">
+    <div class="wrap">
+      <p class="eyebrow">WHY NORTH ZONE</p>
+      <h2>Built around one thing: getting your visa right the first time</h2>
+
+      <div class="why-grid">
+        <div class="why-item">
+          <h3>Direct embassy relationships</h3>
+          <p>Years of working with the Iranian, Central Asian, Gulf and European visa centres in Kabul mean fewer surprises.</p>
+        </div>
+        <div class="why-item">
+          <h3>Document review, twice</h3>
+          <p>Every file is checked by two staff members before submission, catching the small errors that cause rejections.</p>
+        </div>
+        <div class="why-item">
+          <h3>Transparent pricing</h3>
+          <p>One fee, agreed before we start. No hidden charges once your file is already in progress.</p>
+        </div>
+        <div class="why-item">
+          <h3>Plain-language updates</h3>
+          <p>You'll always know exactly what stage your application is at, in Dari, Pashto or English.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- END WHY CHOOSE US -->
+
+
+  <!-- ============================================================
+       TESTIMONIALS
+       Two short client quotes, styled like postcards, for social
+       proof — kept brief and specific rather than generic praise.
+  ============================================================ -->
+  <section class="testimonials">
+    <div class="wrap">
+      <p class="eyebrow">FROM RECENT CLIENTS</p>
+      <div class="quote-grid">
+        <blockquote class="quote-card">
+          <p>“My Uzbekistan trade visa was ready in five days. They handled the invitation letter for me — I only had to sign it.”</p>
+          <cite>— Farhan, textile importer</cite>
+        </blockquote>
+        <blockquote class="quote-card">
+          <p>“The German study visa process felt impossible until NORTH ZONE laid it out step by step. Approved on the first try.”</p>
+          <cite>— Zahra, master's student</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+  <!-- END TESTIMONIALS -->
+
+
+  <!-- ============================================================
+       CONTACT
+       Office details plus a simple contact form. The form has no
+       backend here (no JavaScript, per the brief) — a real deploy
+       would point its action attribute at a server endpoint.
+  ============================================================ -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-inner">
+
+      <div class="contact-info">
+        <p class="eyebrow">GET IN TOUCH</p>
+        <h2>Bring your documents in, or write to us first</h2>
+        <ul class="contact-list">
+          <li><span>Office</span>Shar-e-Naw, Kabul, Afghanistan</li>
+          <li><span>Phone</span>+93 70 000 0000</li>
+          <li><span>Email</span>info@northzone.af</li>
+          <li><span>Hours</span>Saturday–Thursday, 8:00–16:00</li>
+        </ul>
+      </div>
+
+      <form class="contact-form" action="#" method="post">
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required>
+
+        <label for="destination">Destination</label>
+        <select id="destination" name="destination">
+          <option>Iran</option>
+          <option>Tajikistan</option>
+          <option>Uzbekistan</option>
+          <option>Turkmenistan</option>
+          <option>Kyrgyzstan</option>
+          <option>Kazakhstan</option>
+          <option>UAE</option>
+          <option>Saudi Arabia</option>
+          <option>Qatar</option>
+          <option>Germany</option>
+          <option>Italy</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" placeholder="Tell us about your trip"></textarea>
+
+        <button type="submit" class="btn btn-primary">Send message</button>
+      </form>
+
+    </div>
+  </section>
+  <!-- END CONTACT -->
+
+
+  <!-- ============================================================
+       FOOTER
+       Brand mark, quick links and copyright, with a thin route-line
+       rule at the top echoing the hero's map motif.
+  ============================================================ -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">NORTH<span class="brand-name-accent">ZONE</span></span>
+        <p>Visa and travel services, based in Kabul, Afghanistan.</p>
+      </div>
+
+      <nav class="footer-links">
+        <a href="#destinations">Destinations</a>
+        <a href="#process">Process</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <p class="footer-copy">&copy; 2026 NORTH ZONE Travel &amp; Visa Services. All rights reserved.</p>
+    </div>
+  </footer>
+  <!-- END FOOTER -->
+
+</body>
+</html>

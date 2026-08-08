@@ -1,0 +1,676 @@
+/* ==================================================================
+   NORTH ZONE — Stylesheet
+   Organised to match index.html section by section, top to bottom.
+   ================================================================== */
+
+
+/* ------------------------------------------------------------------
+   1. VARIABLES
+   All colours, fonts and shared spacing live here so the whole site
+   can be re-themed by changing values in one place.
+------------------------------------------------------------------ */
+:root {
+  /* Colours: deep navy ink + parchment paper + brass/red stamp ink */
+  --ink-navy:     #10162B;   /* main dark background */
+  --ink-navy-deep:#0A0F1F;   /* darker sections, footer */
+  --parchment:    #F4ECDA;   /* light "paper" background for cards */
+  --parchment-dim:#E7DCC4;   /* slightly darker paper, for borders */
+  --brass:        #C0923D;   /* primary accent — stamp ink gold */
+  --stamp-red:    #A63D40;   /* secondary accent — used sparingly */
+  --text-light:   #F4ECDA;   /* light text, sits on navy background */
+  --text-muted:   #A9AFC3;   /* muted light text on navy */
+  --text-dark:    #1B1F2A;   /* dark text, sits on parchment */
+  --text-dark-muted: #5B5F6E; /* muted dark text on parchment */
+  --line:         rgba(244, 236, 218, 0.14); /* hairline on dark bg */
+
+  /* Fonts: serif for headlines, mono for document-style labels, sans for body */
+  --font-display: "Fraunces", serif;
+  --font-mono: "Space Mono", monospace;
+  --font-body: "Inter", sans-serif;
+
+  /* Shared layout values */
+  --wrap-width: 1120px;
+  --radius: 2px; /* almost square corners — this is a document, not an app */
+}
+
+
+/* ------------------------------------------------------------------
+   2. RESET & BASE
+   Minimal reset so every browser starts from the same defaults.
+------------------------------------------------------------------ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ink-navy);
+  color: var(--text-light);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* Shared centred container used inside every section */
+.wrap {
+  width: 100%;
+  max-width: var(--wrap-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Visible keyboard focus, kept even though we use a quiet palette */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+/* Shared heading styles */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  margin-bottom: 12px;
+}
+
+/* Small uppercase mono label used above most headings ("eyebrow" copy) */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--brass);
+  margin-bottom: 10px;
+}
+
+.section-sub {
+  max-width: 560px;
+  color: var(--text-muted);
+  margin-bottom: 40px;
+}
+
+/* Shared buttons, used in the header, hero and contact form */
+.btn {
+  display: inline-block;
+  padding: 13px 26px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--brass);
+  color: var(--ink-navy-deep);
+}
+
+.btn-primary:hover {
+  background: #d4a453;
+}
+
+.btn-ghost {
+  border-color: var(--line);
+  color: var(--text-light);
+}
+
+.btn-ghost:hover {
+  border-color: var(--brass);
+  color: var(--brass);
+}
+/* END VARIABLES, RESET & BASE */
+
+
+/* ------------------------------------------------------------------
+   3. HEADER / NAVIGATION
+------------------------------------------------------------------ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(16, 22, 43, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+/* Brand mark: SVG stamp icon + wordmark, sitting side by side */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-stamp {
+  width: 30px;
+  height: 30px;
+  color: var(--brass);
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.brand-name-accent {
+  color: var(--brass);
+}
+
+.main-nav {
+  display: flex;
+  gap: 32px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.main-nav a:hover {
+  color: var(--brass);
+}
+
+/* The CTA button hides on narrow screens to save space; the nav
+   itself collapses to wrapped links (see the responsive block) */
+.header-cta {
+  white-space: nowrap;
+}
+/* END HEADER */
+
+
+/* ------------------------------------------------------------------
+   4. HERO
+   Two-column layout: text on the left, SVG route map on the right.
+------------------------------------------------------------------ */
+.hero {
+  padding: 90px 0 100px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.hero-text h1 {
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  margin-bottom: 20px;
+}
+
+.hero-sub {
+  max-width: 480px;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Route map: styling for the SVG nodes and lines drawn in the HTML */
+.hero-map svg {
+  width: 100%;
+  height: auto;
+  color: var(--text-light);
+}
+
+.route-lines path {
+  stroke: var(--line);
+}
+
+.node circle {
+  fill: var(--parchment);
+}
+
+.node text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: var(--text-light);
+}
+
+.node-meta {
+  fill: var(--text-muted);
+  font-size: 10px;
+}
+
+/* Kabul, the origin point, is drawn larger and in brass to stand out */
+.node-origin circle {
+  fill: var(--brass);
+}
+
+.node-origin text {
+  fill: var(--brass);
+  font-weight: 700;
+  font-size: 13px;
+}
+/* END HERO */
+
+
+/* ------------------------------------------------------------------
+   5. STATS STRIP
+   Passport-data-page style: a small mono label above a large value.
+------------------------------------------------------------------ */
+.stats {
+  background: var(--ink-navy-deep);
+  border-bottom: 1px solid var(--line);
+}
+
+.stats-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 40px 24px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 1px solid var(--line);
+  padding-left: 18px;
+}
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--text-light);
+}
+/* END STATS STRIP */
+
+
+/* ------------------------------------------------------------------
+   6. DESTINATIONS / SERVICES
+   Cards styled like visa stamp entries, on a parchment background
+   so this section reads visually distinct from the navy sections.
+------------------------------------------------------------------ */
+.destinations {
+  background: var(--parchment);
+  color: var(--text-dark);
+  padding: 90px 0;
+}
+
+.destinations .eyebrow {
+  color: var(--stamp-red);
+}
+
+.destinations h2 {
+  color: var(--text-dark);
+}
+
+.destinations .section-sub {
+  color: var(--text-dark-muted);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.dest-card {
+  background: #fff;
+  border: 1px solid var(--parchment-dim);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dest-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.dest-region {
+  color: var(--stamp-red);
+}
+
+.dest-time {
+  color: var(--text-dark-muted);
+}
+
+.dest-card h3 {
+  font-size: 1.15rem;
+  color: var(--text-dark);
+}
+
+.dest-card p {
+  color: var(--text-dark-muted);
+  font-size: 0.92rem;
+}
+
+/* The secondary "also available" card is visually quieter */
+.dest-card-muted {
+  background: var(--parchment);
+  border-style: dashed;
+}
+/* END DESTINATIONS */
+
+
+/* ------------------------------------------------------------------
+   7. PROCESS
+   A numbered, four-step list — numbering is used here because the
+   steps genuinely happen in order.
+------------------------------------------------------------------ */
+.process {
+  padding: 90px 0;
+}
+
+.process-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.process-step {
+  border-top: 2px solid var(--brass);
+  padding-top: 18px;
+}
+
+.process-num {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--brass);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.process-step h3 {
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+
+.process-step p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+/* END PROCESS */
+
+
+/* ------------------------------------------------------------------
+   8. WHY CHOOSE US
+------------------------------------------------------------------ */
+.why {
+  background: var(--ink-navy-deep);
+  padding: 90px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.why h2 {
+  max-width: 640px;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.why-item h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: var(--brass);
+}
+
+.why-item p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+/* END WHY CHOOSE US */
+
+
+/* ------------------------------------------------------------------
+   9. TESTIMONIALS
+   Two quote "postcards" side by side.
+------------------------------------------------------------------ */
+.testimonials {
+  padding: 90px 0;
+}
+
+.quote-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.quote-card {
+  background: var(--ink-navy-deep);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.quote-card p {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.quote-card cite {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--brass);
+  font-style: normal;
+}
+/* END TESTIMONIALS */
+
+
+/* ------------------------------------------------------------------
+   10. CONTACT
+   Info list on the left, simple form on the right.
+------------------------------------------------------------------ */
+.contact {
+  background: var(--parchment);
+  color: var(--text-dark);
+  padding: 90px 0;
+}
+
+.contact .eyebrow {
+  color: var(--stamp-red);
+}
+
+.contact h2 {
+  color: var(--text-dark);
+  max-width: 480px;
+  margin-bottom: 28px;
+}
+
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.contact-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--parchment-dim);
+}
+
+.contact-list li span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--stamp-red);
+}
+
+/* Contact form fields */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-form label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-dark-muted);
+  margin-top: 14px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 11px 12px;
+  border: 1px solid var(--parchment-dim);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--text-dark);
+}
+
+.contact-form button {
+  margin-top: 22px;
+  align-self: flex-start;
+}
+/* END CONTACT */
+
+
+/* ------------------------------------------------------------------
+   11. FOOTER
+------------------------------------------------------------------ */
+.site-footer {
+  background: var(--ink-navy-deep);
+  padding: 50px 0 30px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+
+.footer-brand p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.footer-links a:hover {
+  color: var(--brass);
+}
+
+.footer-copy {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+/* END FOOTER */
+
+
+/* ------------------------------------------------------------------
+   12. RESPONSIVE
+   Collapses the multi-column sections down to a single column for
+   tablet and mobile screens.
+------------------------------------------------------------------ */
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-inner,
+  .card-grid,
+  .process-list,
+  .why-grid,
+  .quote-grid,
+  .contact-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .process-list {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .main-nav {
+    display: none; /* keep the header simple on small screens */
+  }
+
+  .stats-inner,
+  .card-grid,
+  .process-list,
+  .why-grid,
+  .quote-grid,
+  .contact-inner {
+    grid-template-columns: 1fr;
+  }
+}
+/* END RESPONSIVE */
